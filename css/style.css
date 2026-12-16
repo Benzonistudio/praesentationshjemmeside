@@ -1,8 +1,6 @@
 /* ==============================
    1. VARIABLER: farver og fonte
    ============================== */
-/* :root er hele siden. Her gemmer vi værdier i variabler,
-   så de kun skal skrives ét sted. Brug dem sådan: color: var(--navy); */
 :root {
   --lys: #f1f1f1;
 
@@ -17,48 +15,41 @@
   --neutral-50: rgba(198, 197, 185, 0.5);
 
   --font-tekst: "manrope", arial, sans-serif;
-  /* findes et tegn ikke i din font, bruger browseren Doto i stedet */
   --font-prik: "Benzoni design", "Doto", monospace;
 
-  --kant: 88px; /* luft fra skærmkanten på desktop */
+  --kant: 88px;
 }
 
-/* @font-face henter din egen font fra mappen fonts.
-   ../ betyder "gå en mappe op", fordi css filen ligger i mappen css */
 @font-face {
   font-family: "Benzoni design";
   src: url("../fonts/benzoni-design.ttf") format("truetype");
-  font-display: swap; /* vis tekst med det samme, skift font når den er hentet */
+  font-display: swap;
 }
 /* ==============================
    2. GRUNDLAG for hele siden
    ============================== */
-/* border-box betyder at padding tælles med i bredden. Det gør layout meget nemmere */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
-/* blød scroll når man klikker i menuen */
 html {
   scroll-behavior: smooth;
 }
 
 body {
-  margin: 0; /* browseren giver ellers 8px kant rundt om siden */
+  margin: 0;
   background-color: var(--lys);
   color: var(--navy);
   font-family: var(--font-tekst);
 }
 
-/* billeder må aldrig blive bredere end deres boks */
 img {
   display: block;
   max-width: 100%;
 }
 
-/* links arver farven fra forælderen og får ingen understregning */
 a {
   color: inherit;
   text-decoration: none;
@@ -66,15 +57,13 @@ a {
 /* ==============================
    3. HEADER
    ============================== */
-/* sticky gør at headeren bliver hængende i toppen når man scroller */
 .header {
   position: sticky;
   top: 0;
-  z-index: 10; /* ligger oven på alt andet indhold */
+  z-index: 10;
   background-color: var(--lys);
 }
 
-/* flexbox lægger logo og menu på én linje: logo til venstre, menu til højre */
 .header-indhold {
   display: flex;
   justify-content: space-between;
@@ -86,7 +75,6 @@ a {
   font-size: 20px;
 }
 
-/* menuen: fjern prikkerne fra listen og læg punkterne ved siden af hinanden */
 .menu {
   display: flex;
   gap: 36px;
@@ -102,7 +90,6 @@ a {
   color: var(--navy-70);
 }
 
-/* den lille cirkel: en tom boks med runde hjørner og en kant */
 .menu-prik {
   width: 8px;
   height: 8px;
@@ -110,7 +97,6 @@ a {
   border-radius: 50%;
 }
 
-/* nummer over navn: flex-direction column stabler dem lodret */
 .menu-tekst {
   display: flex;
   flex-direction: column;
@@ -128,12 +114,10 @@ a {
   letter-spacing: 0.12em;
 }
 
-/* hover: når musen er over et link */
 .menu-link:hover {
   color: var(--navy);
 }
 
-/* det aktive lag: mørkere tekst, større tal og en fyldt orang prik */
 .menu-link.aktiv {
   color: var(--navy);
 }
@@ -156,7 +140,6 @@ a {
   gap: 4px;
 }
 
-/* flex: 1 betyder at alle fire lag deler bredden ligeligt */
 .lagbar-lag {
   flex: 1;
   height: 4px;
@@ -170,8 +153,6 @@ a {
 /* ==============================
    5. MOBIL (skærme under 768px)
    ============================== */
-/* en media query er regler der kun gælder på små skærme.
-   Den rigtige menuknap fra mockuppen kommer i bid 6, indtil da viser vi kun tallene */
 @media (max-width: 768px) {
   :root {
     --kant: 20px;
@@ -200,16 +181,12 @@ a {
 /* ==============================
    6. SEKTIONER generelt
    ============================== */
-/* headeren er sticky og ville dække toppen af en sektion når man hopper til den.
-   scroll-margin-top giver 90px luft over sektionen */
 section {
   scroll-margin-top: 90px;
 }
 /* ==============================
    7. HERO
    ============================== */
-/* CSS grid deler hero op i felter. grid-template-areas er et "kort" over felterne:
-   tekst til venstre, billede til højre. align-items: center lægger dem midt for hinanden i højden */
 
 .hero {
   display: grid;
@@ -219,7 +196,6 @@ section {
   column-gap: 48px;
   padding: 72px var(--kant);
 }
-/* her fortæller vi hvilket felt hver del skal stå i */
 .hero-tekst {
   grid-area: tekst;
   padding-top: 48px;
@@ -231,13 +207,11 @@ section {
   object-fit: cover;
   object-position: top;
 }
-/* clamp(mindst, helst, højst): skriften vokser med skærmen (7vw = 7 % af skærmens bredde),
-   men bliver aldrig mindre end 44px eller større end 96px */
 .hero-overskrift {
   font-family: var(--font-prik);
   font-weight: 400;
   font-size: clamp(44px, 7vw, 96px);
-  line-height: 0.95; /* linjerne står tæt, som i Figma */
+  line-height: 0.95;
   max-width: 8em;
   margin: 0 0 32px;
 }
@@ -247,11 +221,10 @@ section {
   max-width: 608px;
   margin: 0 0 32px;
 }
-/* værktøjerne: en liste uden prikker, på én linje */
 .vaerktoejer {
   display: flex;
-  flex-wrap: wrap; /* hvis der ikke er plads, hopper de ned på en ny linje */
-  gap: 8px 24px; /* 8px lodret, 24px vandret */
+  flex-wrap: wrap;
+  gap: 8px 24px;
   list-style: none;
   margin: 0 0 28px;
   padding: 0;
@@ -266,7 +239,6 @@ section {
   gap: 24px;
 }
 
-/* den orange knap. De prikkede kanter i siderne ligner hullerne i gammelt printerpapir */
 
 .knap {
   display: inline-block;
@@ -277,11 +249,9 @@ section {
   border-left: 5px dotted var(--lys);
   border-right: 5px dotted var(--lys);
 }
-/* hover: knappen bliver navy når musen er over den */
 .knap:hover {
   background-color: var(--navy);
 }
-/* tekstlinks med kantede klammer, fx [ SE MIT CV ] */
 .klamme-link {
   font-weight: 700;
   letter-spacing: 1.92px;
@@ -293,7 +263,6 @@ section {
 /* ==============================
    HERO PÅ MOBIL
    ============================== */
-/* på små skærme bliver grid til én kolonne, og billedet kommer under teksten */
 @media (max-width: 768px) {
   .hero {
     grid-template-columns: 1fr;
@@ -309,7 +278,6 @@ section {
   .vaerktoejer {
     gap: 8px 14px;
   }
-  /* billedet fylder hele bredden og er 280px højt */
   .hero-billede {
     width: 100%;
     height: 280px;
@@ -323,7 +291,6 @@ section {
 .projekter {
   padding: 96px var(--kant);
 }
-/* fælles stil til alle store sektionsoverskrifter (vi genbruger den i de næste bider) */
 .sektion-overskrift {
   font-family: var(--font-prik);
   font-weight: 400;
@@ -331,41 +298,33 @@ section {
   margin: 0 0 40px;
 }
 
-/* en tynd linje over hele listen */
 .projektliste {
   border-top: 1px solid var(--neutral);
 }
 
-/* hvert projekt: billede og tekst ved siden af hinanden, med en linje under */
 .projekt {
   display: flex;
-  align-items: center; /* tekst og billede centreres lodret */
+  align-items: center;
   gap: 48px;
   padding: 32px 0;
   border-bottom: 1px solid var(--neutral);
 }
 
-/* :nth-child(even) betyder "hvert andet element" (nr. 2, 4, 6).
-   row-reverse vender rækken om, så billedet kommer til højre,
-   og text-align: right sætter teksten i højre side */
 .projekt:nth-child(even) {
   flex-direction: row-reverse;
   text-align: right;
 }
-/* det runde billede. border-radius 50 % gør firkanten rund */
 .projekt-billede {
   width: 320px;
   height: 320px;
-  flex-shrink: 0; /* billedet må ikke blive klemt når skærmen bliver smal */
+  flex-shrink: 0;
   border-radius: 50%;
   object-fit: cover;
 }
 
-/* flex: 1 gør at teksten fylder resten af bredden */
 .projekt-tekst {
   flex: 1;
 }
-/* fjern browserens standard luft over og under, og sæt vores egen */
 .projekt-titel {
   font-size: 28px;
   line-height: 1.2;
@@ -383,15 +342,12 @@ section {
   font-weight: 400;
 }
 
-/* rollen står i orange, så den der ansætter kan se hvad du lavede */
 
 .projekt-rolle {
   font-weight: 700;
   color: var(--accent);
 }
 
-/* lidt ekstra luft over SE CASE linket.
-   inline-block skal til, for at margin virker på et link */
 .projekt .klamme-link {
   display: inline-block;
   margin-top: 8px;
@@ -424,18 +380,15 @@ section {
 /* ==============================
    9. OM MIG
    ============================== */
-/* sektionen får den neutrale farve, så den skiller sig ud fra projekterne */
 .om-mig {
   background-color: var(--neutral);
   padding: 96px var(--kant);
 }
-/* to kolonner ved siden af hinanden med 72px imellem */
 .om-kolonner {
   display: flex;
   gap: 72px;
 }
 
-/* flex: 1 på begge kolonner = de deler bredden ligeligt (50/50) */
 .om-venstre,
 .om-hoejre {
   flex: 1;
@@ -449,7 +402,6 @@ section {
   border-radius: 20%;
 }
 
-/* denne overskrift bruger Manrope ExtraBold (800), ikke prikfonten */
 .om-overskrift {
   font-size: 48px;
   font-weight: 800;
@@ -464,7 +416,6 @@ section {
   margin: 0;
 }
 
-/* de små overskrifter med store bogstaver og luft imellem */
 .lille-label {
   font-size: 12px;
   font-weight: 700;
@@ -473,7 +424,7 @@ section {
   margin: 0 0 20px;
 }
 
-/* TAGS: listen bliver til små runde "piller" */
+/* TAGS */
 .tags {
   display: flex;
   flex-wrap: wrap;
@@ -490,13 +441,12 @@ section {
   font-weight: 700;
 }
 
-/* SIDEPROJEKTER: to bokse ved siden af hinanden */
+/* SIDEPROJEKTER */
 .sideprojekter {
   display: flex;
   gap: 16px;
 }
 
-/* position: relative gør boksen til "ankeret" for det der ligger ovenpå */
 .sideprojekt {
   position: relative;
   flex: 1;
@@ -509,19 +459,16 @@ section {
   object-fit: cover;
 }
 
-/* ::after laver et ekstra lag uden ekstra HTML.
-   Her bruger vi det som en mørk navy toning oven på billedet, så teksten kan læses */
 .sideprojekt::after {
-  content: ""; /* skal altid være med, ellers vises ::after ikke */
+  content: "";
   position: absolute;
-  top: 0;      /* top, right, bottom og left: 0 = toningen fylder hele boksen */
+  top: 0;
   right: 0;
   bottom: 0;
   left: 0;
   background-color: rgba(23, 24, 59, 0.35);
 }
 
-/* teksten lægges i midten oven på billedet og toningen */
 .sideprojekt span {
   position: absolute;
   top: 50%;
@@ -529,8 +476,8 @@ section {
   transform: translate(
     -50%,
     -50%
-  ); /* flytter teksten halvdelen af sin egen størrelse tilbage, så den står præcis i midten */
-  z-index: 1; /* teksten ligger over toningen */
+  );
+  z-index: 1;
   color: var(--lys);
   font-size: 20px;
   font-weight: 700;
@@ -543,7 +490,6 @@ section {
   .om-mig {
     padding: 48px var(--kant);
   }
-  /* kolonnerne stables oven på hinanden */
   .om-kolonner {
     flex-direction: column;
     gap: 20px;
@@ -566,7 +512,6 @@ section {
 /* ==============================
    10. KONTAKT
    ============================== */
-/* navy baggrund og lys tekst, så kontakt står tydeligt som sidste lag */
 .kontakt {
   background-color: var(--navy);
   color: #FFFFFF;
@@ -580,7 +525,6 @@ section {
   margin: 0 0 36px;
 }
 
-/* to kolonner som i om mig: info til venstre, formular til højre */
 .kontakt-kolonner {
   display: flex;
   gap: 72px;
@@ -594,14 +538,13 @@ section {
 .kontakt-mail {
   font-size: 32px;
   font-weight: 700;
-  overflow-wrap: anywhere; /* lange mailadresser må knække på små skærme */
+  overflow-wrap: anywhere;
 }
 
 .kontakt-mail:hover {
   color: var(--accent);
 }
 
-/* de sociale links på én linje med en prik imellem */
 .sociale {
   display: flex;
   flex-wrap: wrap;
@@ -613,8 +556,6 @@ section {
   letter-spacing: 0.08em;
 }
 
-/* + betyder "et li der kommer lige efter et andet li".
-   Så får alle links undtagen det første en prik foran sig */
 .sociale li + li::before {
   content: "·";
   margin: 0 12px;
@@ -644,29 +585,26 @@ section {
   color: var(--neutral);
 }
 
-/* felterne har ingen kasse, kun en hvid streg i bunden som i Figma */
 .felt input,
 .felt textarea {
   background: transparent;
   border: 0;
   border-bottom: 1.5px solid #FFFFFF;
   color: #FFFFFF;
-  font-family: var(--font-tekst); /* felter arver ikke fonten af sig selv */
+  font-family: var(--font-tekst);
   font-size: 18px;
   padding: 4px 0 8px;
-  resize: vertical; /* textarea må kun trækkes større i højden */
+  resize: vertical;
 }
 
-/* :focus er når man har klikket ind i feltet. Den orange streg viser hvor man er */
 .felt input:focus,
 .felt textarea:focus {
   outline: none;
   border-bottom-color: var(--accent);
 }
 
-/* knappen ligner et klamme-link, så den passer til resten af siden */
 .send-knap {
-  align-self: flex-start; /* knappen bliver ikke strakt ud i hele bredden */
+  align-self: flex-start;
   background: none;
   border: 0;
   padding: 0;
@@ -675,7 +613,7 @@ section {
   font-size: 16px;
   font-weight: 700;
   letter-spacing: 0.12em;
-  cursor: pointer; /* viser en hånd når musen er over */
+  cursor: pointer;
 }
 
 .send-knap:hover {
@@ -704,7 +642,6 @@ section {
 /* ==============================
    12. TASTATUR
    ============================== */
-/* :focus-visible viser en tydelig ramme når man bruger tab tasten i stedet for musen */
 a:focus-visible,
 button:focus-visible {
   outline: 2px solid var(--accent);
@@ -714,7 +651,6 @@ button:focus-visible {
 /* ==============================
    13. MOBILMENU
    ============================== */
-/* på desktop er tæller og menuknap skjult */
 .mobil-styring {
   display: none;
 }
@@ -725,7 +661,6 @@ button:focus-visible {
   font-size: 18px;
 }
 
-/* den runde navy knap */
 .menu-knap {
   background-color: var(--navy);
   color: #FFFFFF;
@@ -739,15 +674,12 @@ button:focus-visible {
 }
 
 @media (max-width: 768px) {
-  /* tæller og knap vises på mobil */
   .mobil-styring {
     display: flex;
     align-items: center;
     gap: 12px;
   }
 
-  /* menuen er skjult, indtil man trykker på knappen.
-     position: absolute lægger den lige under headeren, oven på indholdet */
   .hovedmenu {
     display: none;
     position: absolute;
@@ -759,12 +691,10 @@ button:focus-visible {
     padding: 24px var(--kant) 32px;
   }
 
-  /* JavaScript giver menuen klassen "aaben", når man trykker på knappen */
   .hovedmenu.aaben {
     display: block;
   }
 
-  /* i den åbne menu står punkterne under hinanden, med navnene synlige */
   .menu {
     flex-direction: column;
     gap: 20px;
@@ -775,7 +705,6 @@ button:focus-visible {
     font-size: 14px;
   }
 
-  /* ingress og andet indhold må gerne have lidt mindre kant på mobil */
   .kontakt {
     padding: 48px var(--kant);
   }
@@ -798,12 +727,10 @@ button:focus-visible {
 /* ==============================
    14. CASE SIDER (mappen pages)
    ============================== */
-/* toppen af casen: stor prikket titel, fakta og et stort billede */
 .case-top {
   padding: 72px var(--kant) 96px;
 }
 
-/* titlen bruger samme stil som hero overskriften */
 .case-titel {
   font-family: var(--font-prik);
   font-weight: 400;
@@ -812,7 +739,6 @@ button:focus-visible {
   margin: 0 0 28px;
 }
 
-/* <dl> er en "beskrivelsesliste": <dt> er navnet (ROLLE), <dd> er værdien */
 .fakta {
   display: flex;
   flex-wrap: wrap;
@@ -845,7 +771,7 @@ button:focus-visible {
   object-position: top;
 }
 
-/* PROCES I LAG: A, B og C står som rækker med en streg over */
+/* PROCES I LAG */
 .case-proces {
   padding: 24px var(--kant) 96px;
 }
@@ -858,9 +784,8 @@ button:focus-visible {
   padding: 32px 0;
 }
 
-/* bogstavet A, B eller C i prikfonten */
 .lag-bogstav {
-  margin: 0; /* <p> har luft over sig fra browseren, den fjerner vi */
+  margin: 0;
   font-family: var(--font-prik);
   font-size: 40px;
   line-height: 1;
@@ -877,7 +802,6 @@ button:focus-visible {
   flex-shrink: 0;
 }
 
-/* teksten i hvert lag kan have flere afsnit */
 .lag-tekst {
   max-width: 560px;
 }
@@ -892,7 +816,7 @@ button:focus-visible {
   margin-bottom: 0;
 }
 
-/* GALLERI: to billeder ved siden af hinanden */
+/* GALLERI */
 .galleri {
   display: flex;
   gap: 20px;
@@ -901,13 +825,13 @@ button:focus-visible {
 
 .galleri img {
   flex: 1;
-  min-width: 0; /* gør at billederne må blive smallere end deres egen bredde */
+  min-width: 0;
   height: 300px;
   object-fit: cover;
   object-position: top;
 }
 
-/* NÆSTE: links til alle projekter og næste case */
+/* NÆSTE */
 .case-naeste {
   display: flex;
   justify-content: space-between;
@@ -929,7 +853,6 @@ button:focus-visible {
     padding: 0 var(--kant) 48px;
   }
 
-  /* på mobil står bogstav, overskrift og tekst under hinanden */
   .lag {
     flex-direction: column;
     gap: 12px;

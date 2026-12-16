@@ -8,14 +8,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Doto:wght@900&amp;family=Manrope:wght@400;700;800&amp;display=swap" rel="stylesheet">
-    <!-- samme stylesheet og script som forsiden, bare med ../ foran -->
     <link rel="stylesheet" href="../css/style.css">
     <script src="../scripts/script.js" defer></script>
   </head>
-  <!-- klassen "case" bruges ikke af JavaScript, så menuen står fast på 02 PROJEKTER -->
   <body class="case">
-    <!-- HEADER: samme som på forsiden, men linkene peger tilbage til ../index.html.
-         ../ betyder "gå en mappe op", fordi case siderne ligger i mappen pages -->
+    <!-- HEADER -->
     <header class="header">
       <div class="header-indhold">
         <a class="logo" href="../index.html">BENZONI DESIGN</a>
@@ -64,7 +61,6 @@
           <button class="menu-knap" type="button" aria-controls="hovedmenu" aria-expanded="false">Menu</button>
         </div>
       </div>
-      <!-- på en case side er vi i lag 02, så de to første streger er orange -->
       <div class="lagbar" aria-hidden="true">
         <span class="lagbar-lag aktiv"></span>
         <span class="lagbar-lag aktiv"></span>
@@ -74,11 +70,10 @@
     </header>
 
     <main>
-      <!-- TOP: titel, fakta og stort billede -->
+      <!-- TOP -->
       <section class="case-top">
         <h1 class="case-titel">BRAZIL ART</h1>
 
-        <!-- <dl> er en beskrivelsesliste: <dt> er navnet og <dd> er værdien -->
         <dl class="fakta">
           <div>
             <dt>ROLLE</dt>
@@ -93,15 +88,15 @@
             <dd>Desktop og mobil</dd>
           </div>
           <div>
-            <dt>DESIGN</dt>
-            <dd><a href="https://www.figma.com/design/YwETZEDfTq1ncfLBTre1hP" target="_blank" rel="noopener">[ SE I FIGMA ]</a></dd>
+            <dt>PROTOTYPE</dt>
+            <dd><a href="https://www.figma.com/proto/YwETZEDfTq1ncfLBTre1hP/Brazil-Art--ny-hjemmeside?node-id=3-2&amp;p=f&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;page-id=0%3A1" target="_blank" rel="noopener">[ SE I FIGMA ]</a></dd>
           </div>
         </dl>
 
         <img class="case-billede" src="../images/case-brazil-art.jpg" alt="Toppen af forsiden til Brazil Art med menu og overskriften Krystaller, sten og fossiler til din butik" width="1600" height="931">
       </section>
 
-      <!-- PROCES I LAG: A, B og C. Bogstavet er kun pynt, derfor aria-hidden -->
+      <!-- PROCES I LAG -->
       <section class="case-proces" aria-label="Processen">
         <div class="lag">
           <p class="lag-bogstav" aria-hidden="true">A</p>
@@ -127,7 +122,7 @@
         </div>
       </section>
 
-      <!-- NÆSTE: tilbage til listen eller videre til næste case -->
+      <!-- NÆSTE -->
       <nav class="case-naeste" aria-label="Flere projekter">
         <a class="klamme-link" href="../index.html#projekter">[ ← ALLE PROJEKTER ]</a>
         <a class="klamme-link" href="ingen-saa-ham-falde.html">[ NÆSTE CASE → ]</a>
