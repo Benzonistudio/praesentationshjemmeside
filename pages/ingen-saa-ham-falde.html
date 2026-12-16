@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="da">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ingen så ham falde | Benzoni Design</title>
+    <meta name="description" content="Animation på 15 sekunder bygget på Pieter Bruegels maleri Landskab med Ikaros&#x27; fald.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Doto:wght@900&amp;family=Manrope:wght@400;700;800&amp;display=swap" rel="stylesheet">
+    <!-- samme stylesheet og script som forsiden, bare med ../ foran -->
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../scripts/script.js" defer></script>
+  </head>
+  <!-- klassen "case" bruges ikke af JavaScript, så menuen står fast på 02 PROJEKTER -->
+  <body class="case">
+    <!-- HEADER: samme som på forsiden, men linkene peger tilbage til ../index.html.
+         ../ betyder "gå en mappe op", fordi case siderne ligger i mappen pages -->
+    <header class="header">
+      <div class="header-indhold">
+        <a class="logo" href="../index.html">BENZONI DESIGN</a>
+        <nav class="hovedmenu" id="hovedmenu" aria-label="Hovedmenu">
+          <ul class="menu">
+            <li>
+              <a class="menu-link" href="../index.html#hej">
+                <span class="menu-prik"></span>
+                <span class="menu-tekst">
+                  <span class="menu-nummer">01</span>
+                  <span class="menu-navn">HEJ</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="menu-link aktiv" href="../index.html#projekter">
+                <span class="menu-prik"></span>
+                <span class="menu-tekst">
+                  <span class="menu-nummer">02</span>
+                  <span class="menu-navn">PROJEKTER</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="menu-link" href="../index.html#om-mig">
+                <span class="menu-prik"></span>
+                <span class="menu-tekst">
+                  <span class="menu-nummer">03</span>
+                  <span class="menu-navn">OM MIG</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="menu-link" href="../index.html#kontakt">
+                <span class="menu-prik"></span>
+                <span class="menu-tekst">
+                  <span class="menu-nummer">04</span>
+                  <span class="menu-navn">KONTAKT</span>
+                </span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+        <div class="mobil-styring">
+          <p class="menu-taeller">02 AF 04</p>
+          <button class="menu-knap" type="button" aria-controls="hovedmenu" aria-expanded="false">Menu</button>
+        </div>
+      </div>
+      <!-- på en case side er vi i lag 02, så de to første streger er orange -->
+      <div class="lagbar" aria-hidden="true">
+        <span class="lagbar-lag aktiv"></span>
+        <span class="lagbar-lag aktiv"></span>
+        <span class="lagbar-lag"></span>
+        <span class="lagbar-lag"></span>
+      </div>
+    </header>
+
+    <main>
+      <!-- TOP: titel, fakta og stort billede -->
+      <section class="case-top">
+        <h1 class="case-titel">INGEN SÅ<br>HAM FALDE</h1>
+
+        <!-- <dl> er en beskrivelsesliste: <dt> er navnet og <dd> er værdien -->
+        <dl class="fakta">
+          <div>
+            <dt>ROLLE</dt>
+            <dd>Alene</dd>
+          </div>
+          <div>
+            <dt>VÆRKTØJER</dt>
+            <dd>Photoshop, After Effects</dd>
+          </div>
+          <div>
+            <dt>METODE</dt>
+            <dd>Storyboard, keyframes</dd>
+          </div>
+          <div>
+            <dt>ANIMATION</dt>
+            <dd><a href="https://www.youtube.com/watch?v=3MkgjKMU1Ns" target="_blank" rel="noopener">[ SE PÅ YOUTUBE ]</a></dd>
+          </div>
+        </dl>
+
+        <img class="case-billede" src="../images/projekt-ingen-saa-ham-falde.jpg" alt="Landskab med Ikaros&#x27; fald af Pieter Bruegel den Ældre" width="1000" height="563">
+      </section>
+
+      <!-- PROCES I LAG: A, B og C. Bogstavet er kun pynt, derfor aria-hidden -->
+      <section class="case-proces" aria-label="Processen">
+        <div class="lag">
+          <p class="lag-bogstav" aria-hidden="true">A</p>
+          <h2>Opgaven</h2>
+          <div class="lag-tekst">
+            <p>I Moving art workshoppen skulle jeg vælge et kendt maleri og få det til at bevæge sig. Jeg valgte Ikaros&#x27; fald af Pieter Bruegel den Ældre, fordi det gemmer en hel historie i baggrunden: Ikaros styrter i havet, men verden er ligeglad.</p>
+          </div>
+        </div>
+        <div class="lag">
+          <p class="lag-bogstav" aria-hidden="true">B</p>
+          <h2>Proces</h2>
+          <div class="lag-tekst">
+            <p>Jeg lavede et storyboard med sekunder på, så jeg vidste præcis, hvad der skulle ske hvornår. I Photoshop fritlagde jeg figurerne, så de lå på hvert sit lag, og i After Effects satte jeg dem i bevægelse med keyframes.</p>
+            <p>Humoren kommer fra en malplaceret gæst: en rumstation, der skyder Ikaros ned med en grøn laser. Lyden spiller rolige lyde fra maleriet op mod lyde fra Star Wars.</p>
+          </div>
+        </div>
+        <div class="lag">
+          <p class="lag-bogstav" aria-hidden="true">C</p>
+          <h2>Resultat</h2>
+          <div class="lag-tekst">
+            <p>En animation på 15 sekunder i ét fast billede uden klip. Til sidst pløjer bonden videre, og kun benene i vandet viser, hvad der skete.</p>
+            <p>Jeg lærte, hvor meget man kan fortælle uden at flytte kameraet, når bevægelse og lyd bærer historien.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- NÆSTE: tilbage til listen eller videre til næste case -->
+      <nav class="case-naeste" aria-label="Flere projekter">
+        <a class="klamme-link" href="../index.html#projekter">[ ← ALLE PROJEKTER ]</a>
+        <a class="klamme-link" href="salon-klippetraeet.html">[ NÆSTE CASE → ]</a>
+      </nav>
+    </main>
+
+    <footer class="footer">
+      <p>© 2026 Benzoni Design</p>
+      <a class="klamme-link" href="../index.html#kontakt">[ KONTAKT ]</a>
+    </footer>
+  </body>
+</html>

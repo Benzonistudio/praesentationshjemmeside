@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="da">
+  <head>
+    <!-- utf-8 gør at æ, ø og å vises rigtigt -->
+    <meta charset="utf-8" />
+    <!-- viewport gør siden responsiv: mobilen bruger sin egen bredde i stedet for at zoome ud -->
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- titlen står i browserfanen og i Google -->
+    <title>Benzoni Design | Patrick, webdesigner</title>
+    <!-- beskrivelsen kan Google vise under titlen -->
+    <meta
+      name="description"
+      content="Portfolio for Patrick, multimediedesignstuderende på UCL. Webdesign fra brugertest til færdig prototype i Figma."
+    />
+    <!-- preconnect gør at Google Fonts hentes hurtigere -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Manrope (400, 700, 800) til tekst og Doto (900) som reserve til din prikfont -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Doto:wght@900&family=Manrope:wght@400;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <!-- dit eget stylesheet skal stå EFTER fontene -->
+    <link rel="stylesheet" href="css/style.css" />
+    <!-- JavaScript til mobilmenuen og den aktive menu. defer = vent til HTML er læst færdig -->
+    <script src="scripts/script.js" defer></script>
+  </head>
+  <!-- klassen "forside" fortæller JavaScript at det her er forsiden -->
+  <body class="forside">
+    <!-- HEADER: <header> er det semantiske tag til toppen af siden -->
+    <header class="header">
+      <div class="header-indhold">
+        <!-- logoet er et link, så man altid kan komme tilbage til toppen -->
+        <a class="logo" href="#hej">BENZONI DESIGN</a>
+        <!-- <nav> fortæller at her er sidens menu. aria-label giver den et navn til skærmlæsere -->
+        <nav class="hovedmenu" id="hovedmenu" aria-label="Hovedmenu">
+          <!-- en menu er en liste af links, derfor <ul> og <li> -->
+          <ul class="menu">
+            <li>
+              <!-- href="#hej" hopper ned til elementet med id="hej".
+                   Klassen "aktiv" markerer det lag man er på -->
+              <a class="menu-link aktiv" href="#hej">
+                <span class="menu-prik"></span>
+                <span class="menu-tekst">
+                  <span class="menu-nummer">01</span>
+                  <span class="menu-navn">HEJ</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="menu-link" href="#projekter">
+                <span class="menu-prik"></span>
+                <span class="menu-tekst">
+                  <span class="menu-nummer">02</span>
+                  <span class="menu-navn">PROJEKTER</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="menu-link" href="#om-mig">
+                <span class="menu-prik"></span>
+                <span class="menu-tekst">
+                  <span class="menu-nummer">03</span>
+                  <span class="menu-navn">OM MIG</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="menu-link" href="#kontakt">
+                <span class="menu-prik"></span>
+                <span class="menu-tekst">
+                  <span class="menu-nummer">04</span>
+                  <span class="menu-navn">KONTAKT</span>
+                </span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- MOBIL: tæller og menuknap. De vises kun på små skærme (se CSS afsnit 11).
+             aria-controls fortæller hvilken menu knappen styrer,
+             aria-expanded fortæller skærmlæsere om menuen er åben (JavaScript skifter den) -->
+        <div class="mobil-styring">
+          <p class="menu-taeller">01 AF 04</p>
+          <button class="menu-knap" type="button" aria-controls="hovedmenu" aria-expanded="false">Menu</button>
+        </div>
+      </div>
+      <!-- LAGBAR: fire streger under headeren.
+           aria-hidden skjuler den for skærmlæsere, fordi den kun er pynt -->
+      <div class="lagbar" aria-hidden="true">
+        <span class="lagbar-lag aktiv"></span>
+        <span class="lagbar-lag"></span>
+        <span class="lagbar-lag"></span>
+        <span class="lagbar-lag"></span>
+      </div>
+    </header>
+    <!-- <main> er sidens hovedindhold. Her ligger alle sektionerne -->
+    <main>
+      <!-- ==============================
+     01 HERO
+     ============================== -->
+      <!-- <section> er en afgrænset del af siden. id="hej" er det menulinket #hej hopper til -->
+      <section class="hero" id="hej">
+        <!-- VENSTRE SIDE: tekst og knapper -->
+        <div class="hero-tekst">
+          <!-- <h1> er sidens vigtigste overskrift. Der må kun være én h1 pr. side -->
+          <h1 class="hero-overskrift">Jeg tester før jeg designer</h1>
+          <!-- class="ingress" er den korte intro under overskriften -->
+          <p class="ingress">
+            Hej, jeg er Patrick. Jeg læser til multimediedesign på UCL og
+            designer hjemmesider fra brugertest til færdig prototype i Figma.
+          </p>
+          <!-- værktøjerne er en liste, derfor <ul>. Klassenavne må ikke have æ, ø og å -->
+          <ul class="vaerktoejer">
+            <li>Figma</li>
+            <li>Illustrator</li>
+            <li>InDesign</li>
+            <li>Lightroom</li>
+            <li>Photoshop</li>
+          </ul>
+
+          <div class="knapper">
+            <!-- den orange knap hopper ned til projekterne -->
+            <a class="knap" href="#projekter">Se projekter</a>
+            <a class="klamme-link" href="images/Patrick-CV.pdf" target="_blank"
+              >[ SE MIT CV ]</a
+            >
+          </div>
+        </div>
+        <!-- HØJRE SIDE: billedet. Størrelsen styres i CSS.
+       alt beskriver billedet for skærmlæsere og bruges hvis billedet ikke kan vises -->
+        <img
+          class="hero-billede"
+          src="images/handelstandsforening.jpg"
+          alt="Forside fra mit design af Bogense handelstandsforening"
+        />
+      </section>
+      <!-- ==============================
+     02 PROJEKTER
+     ============================== -->
+      <section class="projekter" id="projekter">
+        <!-- <h2> er en underoverskrift. Rækkefølgen h1, h2, h3 hjælper Google og skærmlæsere med at forstå siden -->
+        <h2 class="sektion-overskrift">Udvalgte projekter</h2>
+        <!-- projektlisten. Hvert projekt er et <article>, fordi det kan stå alene som en selvstændig ting -->
+        <div class="projektliste">
+          <!-- PROJEKT 1 (billede til venstre) -->
+          <article class="projekt">
+            <!-- loading="lazy" henter først billedet når man scroller tæt på. Det gør siden hurtigere -->
+            <img
+              class="projekt-billede"
+              src="images/projekt-klippetraeet.jpg"
+              alt="Salon klippetræet, frisør klipper kunde"
+              loading="lazy"
+            />
+            <div class="projekt-tekst">
+              <!-- <h3> fordi projektnavnet ligger under h2 "Udvalgte projekter" -->
+              <h3 class="projekt-titel">Salon klippetræet</h3>
+              <p class="projekt-type">Webdesign: Brugertest og Figma</p>
+              <p class="projekt-rolle">Rolle: Teamleder i gruppen</p>
+              <!-- linket peger på case siden i mappen pages -->
+              <a class="klamme-link" href="pages/salon-klippetraeet.html"
+                >[ SE CASE ]</a
+              >
+            </div>
+          </article>
+          <!-- PROJEKT 2 (billede til højre). Det klarer CSS automatisk, så HTML er bygget ens -->
+          <article class="projekt">
+            <img
+              class="projekt-billede"
+              src="images/projekt-dommen.jpg"
+              alt="3D model af installationen i Arresten i Faaborg"
+              loading="lazy"
+            />
+            <div class="projekt-tekst">
+              <h3 class="projekt-titel">Dommen er jeres</h3>
+              <p class="projekt-type">Installation: Interaktiv film</p>
+              <p class="projekt-rolle">Rolle: Teamleder i gruppe</p>
+              <a class="klamme-link" href="pages/dommen-er-jeres.html"
+                >[ SE CASE ]</a
+              >
+            </div>
+          </article>
+          <!-- PROJEKT 3 -->
+          <article class="projekt">
+            <img
+              class="projekt-billede"
+              src="images/projekt-legetrolden.jpg"
+              alt="Wireframes til appen Legetrolden"
+              loading="lazy"
+            />
+            <div class="projekt-tekst">
+              <h3 class="projekt-titel">Legetrolden</h3>
+              <p class="projekt-type">App-koncept: UX og Figma</p>
+              <p class="projekt-rolle">Rolle: Visuelt design i gruppe</p>
+              <a class="klamme-link" href="pages/legetrolden.html"
+                >[ SE CASE ]</a
+              >
+            </div>
+          </article>
+
+          <!-- PROJEKT 4 -->
+          <article class="projekt">
+            <img
+              class="projekt-billede"
+              src="images/projekt-bogense.jpg"
+              alt="Forsiden til Bogense Handelsstand"
+              loading="lazy"
+            />
+            <div class="projekt-tekst">
+              <h3 class="projekt-titel">Bogense Handelsstand</h3>
+              <p class="projekt-type">Webdesign: Eget projekt</p>
+              <p class="projekt-rolle">Rolle: Alene</p>
+              <a class="klamme-link" href="pages/bogense-handelsstand.html"
+                >[ SE CASE ]</a
+              >
+            </div>
+          </article>
+
+          <!-- PROJEKT 5 -->
+          <article class="projekt">
+            <img
+              class="projekt-billede"
+              src="images/projekt-brazil-art.jpg"
+              alt="To store ametystgeoder fra Brazil Art"
+              loading="lazy"
+            />
+            <div class="projekt-tekst">
+              <h3 class="projekt-titel">Brazil Art</h3>
+              <p class="projekt-type">Webdesign: Eget projekt</p>
+              <p class="projekt-rolle">Rolle: Alene</p>
+              <a class="klamme-link" href="pages/brazil-art.html"
+                >[ SE CASE ]</a
+              >
+            </div>
+          </article>
+
+          <!-- PROJEKT 6 -->
+          <article class="projekt">
+            <img
+              class="projekt-billede"
+              src="images/projekt-ingen-saa-ham-falde.jpg"
+              alt="Maleriet Landskab med Ikaros' fald, som animationen bygger på"
+              loading="lazy"
+            />
+            <div class="projekt-tekst">
+              <h3 class="projekt-titel">Ingen så ham falde</h3>
+              <p class="projekt-type">Animation: Moving art</p>
+              <p class="projekt-rolle">Rolle: Alene</p>
+              <a class="klamme-link" href="pages/ingen-saa-ham-falde.html"
+                >[ SE CASE ]</a
+              >
+            </div>
+          </article>
+        </div>
+      </section>
+      <!-- ==============================
+     03 OM MIG
+     ============================== -->
+      <section class="om-mig" id="om-mig">
+        <!-- to kolonner ved siden af hinanden. CSS laver dem om til én kolonne på mobil -->
+        <div class="om-kolonner">
+          <!-- VENSTRE KOLONNE: portræt, overskrift og tekst -->
+          <div class="om-venstre">
+            <img
+              class="om-portraet"
+              src="images/om-portraet.jpg"
+              alt="Portræt af Patrick"
+              loading="lazy"
+            />
+            <h2 class="om-overskrift">
+              Fra brugertest<br />til færdigt design.
+            </h2>
+            <p class="om-tekst">
+              Jeg har været teamleder i to gruppeprojekter og stået for
+              brugertest, styletiles og hi-fi prototyper i Figma. Jeg starter
+              med brugeren, tester tidligt og bygger designet op lag på lag. Ved
+              siden af driver jeg Benzoni Studio, hvor jeg laver webdesign samt
+              udvikler apps og printer mine egne idéer i 3D.
+            </p>
+          </div>
+          <!-- HØJRE KOLONNE: værktøjer og sideprojekter -->
+          <div class="om-hoejre">
+            <!-- små overskrifter er <h3>, fordi de ligger under h2 "Fra brugertest..." -->
+            <h3 class="lille-label">VÆRKTØJSKASSE</h3>
+            <ul class="tags">
+              <li>Figma</li>
+              <li>Illustrator</li>
+              <li>InDesign</li>
+              <li>Lightroom</li>
+              <li>Photoshop</li>
+            </ul>
+            <h3 class="lille-label">SIDEPROJEKTER</h3>
+            <div class="sideprojekter">
+              <!-- hver boks har et billede og en tekst oven på -->
+              <div class="sideprojekt">
+                <img
+                  src="images/side-foto.jpg"
+                  alt="Brudepar fotograferet af Martrick Media hvor Patrick har været fotograf"
+                  loading="lazy"
+                />
+                <span>FOTO</span>
+              </div>
+              <div class="sideprojekt">
+                <img
+                  src="images/side-3dprint.jpg"
+                  alt="Et af mine 3D print"
+                  loading="lazy"
+                />
+                <span>3D-PRINT</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- ==============================
+           04 KONTAKT
+           ============================== -->
+      <section class="kontakt" id="kontakt">
+        <h2 class="kontakt-overskrift">Skal vi lave<br>noget sammen?</h2>
+      
+        <div class="kontakt-kolonner">
+          <!-- VENSTRE: mail og sociale medier -->
+          <div class="kontakt-info">
+            <!-- mailto: åbner brugerens mailprogram med din adresse udfyldt -->
+            <a class="kontakt-mail" href="mailto:mail@benzonidesign.dk">mail@benzonidesign.dk</a>
+            <!-- sociale links. Skift # ud med dine egne profiladresser.
+                 rel="noopener" er en sikkerhedsregel når et link åbner i en ny fane -->
+            <ul class="sociale">
+              <li><a href="#" target="_blank" rel="noopener">LinkedIn</a></li>
+              <li><a href="#" target="_blank" rel="noopener">GitHub</a></li>
+              <li><a href="#" target="_blank" rel="noopener">Instagram</a></li>
+            </ul>
+          </div>
+      
+          <!-- HØJRE: kontaktformular.
+               En formular skal sendes et sted hen. Uden en server bruger vi mailto:,
+               som åbner beskeden i brugerens mailprogram. enctype="text/plain" gør teksten læsbar -->
+          <form class="formular" action="mailto:mail@benzonidesign.dk" method="post" enctype="text/plain">
+            <!-- for="navn" på label passer med id="navn" på feltet. Så kan man klikke på teksten
+                 for at komme ind i feltet, og skærmlæsere ved hvad feltet hedder -->
+            <div class="felt">
+              <label for="navn">NAVN</label>
+              <!-- required = feltet skal udfyldes, autocomplete hjælper browseren med at foreslå -->
+              <input type="text" id="navn" name="navn" autocomplete="name" required>
+            </div>
+            <div class="felt">
+              <label for="email">E-MAIL</label>
+              <!-- type="email" tjekker at der er et @ i adressen -->
+              <input type="email" id="email" name="email" autocomplete="email" required>
+            </div>
+            <div class="felt">
+              <label for="besked">BESKED</label>
+              <!-- textarea er et felt til flere linjers tekst -->
+              <textarea id="besked" name="besked" rows="3" required></textarea>
+            </div>
+            <button class="send-knap" type="submit">[ SEND ]</button>
+          </form>
+        </div>
+      </section>
+    </main>
+    <!-- FOOTER: <footer> er det semantiske tag til bunden af siden -->
+    <footer class="footer">
+      <p>© 2026 Benzoni Design</p>
+      <a class="klamme-link" href="#hej">[ TIL TOPPEN ↑ ]</a>
+    </footer>
+  </body>
+</html>

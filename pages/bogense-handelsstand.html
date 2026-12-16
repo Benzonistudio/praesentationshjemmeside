@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="da">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bogense Handelsstand | Benzoni Design</title>
+    <meta name="description" content="Webdesign til Bogense Handelsstand, der samler byens butikker, events og gavekort på én side.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Doto:wght@900&amp;family=Manrope:wght@400;700;800&amp;display=swap" rel="stylesheet">
+    <!-- samme stylesheet og script som forsiden, bare med ../ foran -->
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../scripts/script.js" defer></script>
+  </head>
+  <!-- klassen "case" bruges ikke af JavaScript, så menuen står fast på 02 PROJEKTER -->
+  <body class="case">
+    <!-- HEADER: samme som på forsiden, men linkene peger tilbage til ../index.html.
+         ../ betyder "gå en mappe op", fordi case siderne ligger i mappen pages -->
+    <header class="header">
+      <div class="header-indhold">
+        <a class="logo" href="../index.html">BENZONI DESIGN</a>
+        <nav class="hovedmenu" id="hovedmenu" aria-label="Hovedmenu">
+          <ul class="menu">
+            <li>
+              <a class="menu-link" href="../index.html#hej">
+                <span class="menu-prik"></span>
+                <span class="menu-tekst">
+                  <span class="menu-nummer">01</span>
+                  <span class="menu-navn">HEJ</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="menu-link aktiv" href="../index.html#projekter">
+                <span class="menu-prik"></span>
+                <span class="menu-tekst">
+                  <span class="menu-nummer">02</span>
+                  <span class="menu-navn">PROJEKTER</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="menu-link" href="../index.html#om-mig">
+                <span class="menu-prik"></span>
+                <span class="menu-tekst">
+                  <span class="menu-nummer">03</span>
+                  <span class="menu-navn">OM MIG</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="menu-link" href="../index.html#kontakt">
+                <span class="menu-prik"></span>
+                <span class="menu-tekst">
+                  <span class="menu-nummer">04</span>
+                  <span class="menu-navn">KONTAKT</span>
+                </span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+        <div class="mobil-styring">
+          <p class="menu-taeller">02 AF 04</p>
+          <button class="menu-knap" type="button" aria-controls="hovedmenu" aria-expanded="false">Menu</button>
+        </div>
+      </div>
+      <!-- på en case side er vi i lag 02, så de to første streger er orange -->
+      <div class="lagbar" aria-hidden="true">
+        <span class="lagbar-lag aktiv"></span>
+        <span class="lagbar-lag aktiv"></span>
+        <span class="lagbar-lag"></span>
+        <span class="lagbar-lag"></span>
+      </div>
+    </header>
+
+    <main>
+      <!-- TOP: titel, fakta og stort billede -->
+      <section class="case-top">
+        <h1 class="case-titel">BOGENSE<br>HANDELSSTAND</h1>
+
+        <!-- <dl> er en beskrivelsesliste: <dt> er navnet og <dd> er værdien -->
+        <dl class="fakta">
+          <div>
+            <dt>ROLLE</dt>
+            <dd>Alene</dd>
+          </div>
+          <div>
+            <dt>VÆRKTØJER</dt>
+            <dd>Figma</dd>
+          </div>
+          <div>
+            <dt>METODE</dt>
+            <dd>Design thinking, research, komponenter</dd>
+          </div>
+          <div>
+            <dt>DESIGN</dt>
+            <dd><a href="https://www.figma.com/design/PLSWoGYIhOKQDfNL8GjS6W" target="_blank" rel="noopener">[ SE I FIGMA ]</a></dd>
+          </div>
+        </dl>
+
+        <img class="case-billede" src="../images/case-bogense-forside.jpg" alt="Toppen af forsiden til Bogense Handelsstand med menu, havfruen og teksten Handl lokalt i Bogense" width="1600" height="931">
+      </section>
+
+      <!-- PROCES I LAG: A, B og C. Bogstavet er kun pynt, derfor aria-hidden -->
+      <section class="case-proces" aria-label="Processen">
+        <div class="lag">
+          <p class="lag-bogstav" aria-hidden="true">A</p>
+          <h2>Opgaven</h2>
+          <div class="lag-tekst">
+            <p>Et eget webdesign til Bogense Handelsstand. Siden skal få folk til at handle lokalt og gøre det nemt at finde byens butikker, events og gavekort.</p>
+          </div>
+        </div>
+        <div class="lag">
+          <p class="lag-bogstav" aria-hidden="true">B</p>
+          <h2>Research og idé</h2>
+          <div class="lag-tekst">
+            <p>Jeg arbejdede efter design thinking. Først lavede jeg research på andre handelsstandsforeningers hjemmesider: hvad viser de først, hvad leder brugerne efter, og hvad mangler.</p>
+            <p>Bagefter kiggede jeg på det, der gør Bogense til noget særligt: byen ligger lige ud til vandet. Det blev idéen bag designet. Derfor slutter heroen med en bølge, og havfruen fra Bogense går igen som et genkendeligt mærke.</p>
+          </div>
+        </div>
+        <div class="lag">
+          <p class="lag-bogstav" aria-hidden="true">C</p>
+          <h2>Designet</h2>
+          <div class="lag-tekst">
+            <p>Forsiden starter med budskabet Handl lokalt i Bogense oven på billeder fra byen. Lige under ligger fire genveje: hvad der sker, find en butik, Nordfyns gavekort og bliv medlem.</p>
+            <p>Længere nede kommer events, butikker efter kategori, gavekortet og nyheder fra foreningen. Resultatet er en hi-fi forside i Figma, bygget med komponenter, hvor de vigtigste veje ind i byens handelsliv ligger øverst.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- NÆSTE: tilbage til listen eller videre til næste case -->
+      <nav class="case-naeste" aria-label="Flere projekter">
+        <a class="klamme-link" href="../index.html#projekter">[ ← ALLE PROJEKTER ]</a>
+        <a class="klamme-link" href="brazil-art.html">[ NÆSTE CASE → ]</a>
+      </nav>
+    </main>
+
+    <footer class="footer">
+      <p>© 2026 Benzoni Design</p>
+      <a class="klamme-link" href="../index.html#kontakt">[ KONTAKT ]</a>
+    </footer>
+  </body>
+</html>
